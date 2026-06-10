@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Alaska | Premier Cafe in Ahmedabad</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A84C;
+  --dark:#0D0D0D;
+  --dark2:#1A1A1A;
+  --dark3:#242424;
+  --light:#F5F0E8;
+  --text:#E0D8CC;
+  --accent:#E8B84B;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;background:var(--dark);color:var(--text);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Playfair Display',serif}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(13,13,13,0.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,168,76,0.2);padding:0 5%}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--gold);letter-spacing:2px}
+.logo span{color:var(--light)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.9rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text);transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:5px}
+.hamburger span{width:25px;height:2px;background:var(--light);transition:.3s}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;width:100%;background:rgba(13,13,13,0.98);padding:2rem;z-index:999}
+.mobile-menu.open{display:block}
+.mobile-menu ul{list-style:none;display:flex;flex-direction:column;gap:1.5rem}
+.mobile-menu a{font-size:1.1rem;letter-spacing:2px;text-transform:uppercase;color:var(--text);transition:color .3s}
+.mobile-menu a:hover{color:var(--gold)}
+
+/* HERO */
+#hero{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-image:url('https://lh3.googleusercontent.com/gps-cs-s/APNQkAEoOc6Y2eBLuHrzy7UAWJyc8UrsziwvveF-GlGsvQ7yvqUCNbnblU-HyqbvExplHV9-m9ENAipjezUVRfceh_5O2mQZhLTmp3piBaRBsHqrefiF4YjTRk7XA7YJUDOdHcFvGjQ=w1920-h1080-k-no')}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,13,13,0.85) 0%,rgba(13,13,13,0.6) 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 1rem}
+.hero-tag{display:inline-block;font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:.4rem 1.2rem;margin-bottom:1.5rem;opacity:0}
+.hero-title{font-size:clamp(3rem,8vw,7rem);font-weight:900;line-height:1;color:var(--light);margin-bottom:1rem;opacity:0}
+.hero-title span{color:var(--gold)}
+.hero-sub{font-size:1.1rem;font-weight:300;letter-spacing:2px;color:var(--text);margin-bottom:2.5rem;opacity:0}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0}
+.btn-primary{background:var(--gold);color:var(--dark);padding:.85rem 2.2rem;font-family:'Lato',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;transition:.3s}
+.btn-primary:hover{background:var(--accent);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--light);padding:.85rem 2.2rem;font-family:'Lato',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;border:2px solid var(--light);cursor:pointer;transition:.3s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:.7}
+.hero-scroll span{font-size:.7rem;letter-spacing:3px;text-transform:uppercase}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollAnim 1.5s infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* SECTION COMMON */
+section{padding:6rem 5%}
+.section-label{font-size:.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem}
+.section-title{font-size:clamp(2rem,4vw,3rem);color:var(--light);margin-bottom:1rem}
+.section-divider{width:60px;height:3px;background:var(--gold);margin-bottom:2rem}
+.fade-in{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* ABOUT */
+#about{background:var(--dark2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-img-wrap{position:relative}
+.about-img-wrap img{width:100%;height:500px;object-fit:cover}
+.about-img-wrap::before{content:'';position:absolute;top:-15px;left:-15px;width:100%;height:100%;border:2px solid var(--gold);z-index:0}
+.about-img-wrap img{position:relative;z-index:1}
+.about-text p{color:var(--text);line-height:1.9;margin-bottom:1.5rem;font-size:1rem}
+.about-stats{display:flex;gap:2rem;margin-top:2rem}
+.stat{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--gold)}
+.stat-label{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--text)}
+
+/* SERVICES */
+#services{background:var(--dark)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.service-card{background:var(--dark2);border:1px solid rgba(201,168,76,0.15);overflow:hidden;transition:transform .3s,border-color .3s}
+.service-card:hover{transform:translateY(-8px);border-color:var(--gold)}
+.service-img{height:220px;overflow:hidden}
+.service-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.service-card:hover .service-img img{transform:scale(1.07)}
+.service-body{padding:1.8rem}
+.service-icon{font-size:2rem;margin-bottom:1rem}
+.service-body h3{font-size:1.3rem;color:var(--light);margin-bottom:.7rem}
+.service-body p{font-size:.9rem;color:var(--text);line-height:1.7}
+
+/* REVIEWS */
+#reviews{background:var(--dark3)}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-top:3rem}
+.review-card{background:var(--dark2);padding:2rem;border-left:3px solid var(--gold);position:relative}
+.review-stars{color:var(--gold);font-size:1.1rem;margin-bottom:1rem;letter-spacing:2px}
+.review-text{font-size:.95rem;line-height:1.8;color:var(--text);margin-bottom:1.5rem;font-style:italic}
+.review-author{font-weight:700;color:var(--light);font-size:.9rem;letter-spacing:1px}
+.review-quote{position:absolute;top:1rem;right:1.5rem;font-size:4rem;color:rgba(201,168,76,0.1);font-family:'Playfair Display',serif;line-height:1}
+
+/* INSTAGRAM */
+#instagram{background:var(--dark)}
+.insta-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:3rem}
+.insta-follow{display:flex;align-items:center;gap:.6rem;color:var(--gold);font-size:.9rem;letter-spacing:1px;border:1px solid var(--gold);padding:.5rem 1.2rem;transition:.3s}
+.insta-follow:hover{background:var(--gold);color:var(--dark)}
+.insta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.insta-post{position:relative;overflow:hidden;aspect-ratio:1;cursor:pointer}
+.insta-post img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.insta-post:hover img{transform:scale(1.08)}
+.insta-overlay{position:absolute;inset:0;background:rgba(13,13,13,0.7);opacity:0;transition:.3s;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem;text-align:center}
+.insta-post:hover .insta-overlay{opacity:1}
+.insta-likes{font-size:1rem;color:var(--gold);font-weight:700;margin-bottom:.5rem}
+.insta-caption{font-size:.75rem;color:var(--light);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* HOURS & CONTACT */
+#contact{background:var(--dark2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.hours-list{list-style:none;margin-top:1.5rem}
+.hours-list li{display:flex;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid rgba(201,168,76,0.1);font-size:.9rem}
+.hours-list li .day{color:var(--text)}
+.hours-list li .time{color:var(--gold);font-weight:700}
+.contact-info{margin-top:1.5rem;display:flex;flex-direction:column;gap:1.2rem}
+.contact-item{display:flex;align-items:flex-start;gap:1rem}
+.contact-item .ci-icon{font-size:1.3rem;color:var(--gold);margin-top:.1rem;flex-shrink:0}
+.contact-item p{font-size:.9rem;line-height:1.6;color:var(--text)}
+.map-wrap{margin-top:2rem;border:2px solid rgba(201,168,76,0.2)}
+.map-wrap iframe{width:100%;height:300px;border:none;filter:grayscale(30%) contrast(1.1)}
+
+/* FOOTER */
+footer{background:var(--dark);border-top:1px solid rgba(201,168,76,0.2);padding:3rem 5%;text-align:center}
+.footer-logo{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--gold);margin-bottom:1rem}
+.footer-logo span{color:var(--light)}
+footer p{font-size:.85rem;color:rgba(224,216,204,0.5);margin-bottom:.5rem}
+.footer-links{display:flex;justify-content:center;gap:2rem;margin:1.5rem 0;list-style:none;flex-wrap:wrap}
+.footer-links a{font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(224,216,204,0.6);transition:.3s}
+.footer-links a:hover{color:var(--gold)}
+
+/* CALL BTN */
+.call-float{position:fixed;bottom:2rem;right:2rem;z-index:999;background:var(--gold);color:var(--dark);padding:.9rem 1.5rem;font-family:'Lato',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:1px;display:flex;align-items:center;gap:.6rem;box-shadow:0 4px 20px rgba(201,168,76,0.4);transition:.3s;cursor:pointer}
+.call-float:hover{background:var(--accent);transform:translateY(-3px);box-shadow:0 6px 25px rgba(201,168,76,0.5)}
+.call-float .phone-icon{font-size:1.1rem}
+
+/* RATING BADGE */
+.rating-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,168,76,0.1);border:1px solid var(--gold);padding:.5rem 1rem;margin-top:1.5rem}
+.rating-badge .stars{color:var(--gold)}
+.rating-badge .score{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold);font-weight:700}
+.rating-badge .count{font-size:.8rem;color:var(--text)}
+
+@media(max-width:900px){
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .insta-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .about-img-wrap::before{display:none}
+  .about-img-wrap img{height:300px}
+  .insta-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-btns{flex-direction:column;align-items:center}
+  .about-stats{gap:1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Cafe <span>Alaska</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Experience</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#instagram">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#about" onclick="closeMenu()">About</a></li>
+    <li><a href="#services" onclick="closeMenu()">Experience</a></li>
+    <li><a href="#reviews" onclick="closeMenu()">Reviews</a></li>
+    <li><a href="#instagram" onclick="closeMenu()">Gallery</a></li>
+    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Welcome to</div>
+    <h1 class="hero-title">Cafe <span>Alaska</span></h1>
+    <p class="hero-sub">A Premier Cafe Experience · Open 7PM – 4AM · Ahmedabad</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Visit Us</a>
+      <a href="tel:+919662061454" class="btn-outline">Call Now</a>
+    </div>
+    <div class="rating-badge" style="margin:2rem auto 0;opacity:0" id="hero-rating">
+      <span class="stars">★★★★☆</span>
+      <span class="score">4.1</span>
+      <span class="count">/ 5 (557 reviews)</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid fade-in">
+    <div class="about-img-wrap">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFTSvfS1Bed6SMyjpcGJ_3T0vGTyc0BraiIO0OVt75x6wc5WdA9vg5mu6bzYwgYYT5FpmjSZletpfoEIfiHjMgNY9ZZL1YKByLautYxvSE73lPLbWRYtvReBgdNNyaaVN4PBjmTwrHo_mTU=w1920-h1080-k-no" alt="About Cafe Alaska" onerror="this.style.display='none'">
+    </div>
+    <div class="about-text">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">Ahmedabad's Night<br>Owl Destination</h2>
+      <div class="section-divider"></div>
+      <p>Cafe Alaska is a premier late-night cafe nestled in the heart of Ahmedabad, beside Harmony Icon on Hebatpur Road. From dusk till dawn, we craft an extraordinary experience that blends great food, refreshing beverages, and vibrant ambiance.</p>
+      <p>Whether you're unwinding after a long day, hanging out with friends, or catching a live jam session, Cafe Alaska is the place to be. Our cold coffees and signature dishes keep you coming back for more.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">4.1</div>
+          <div class="stat-label">Rating</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">557+</div>
+          <div class="stat-label">Reviews</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">7PM</div>
+          <div class="stat-label">Opens Daily</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4AM</div>
+          <div class="stat-label">Closes Daily</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="text-align:center" class="fade-in">
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title">The Alaska Experience</h2>
+    <div class="section-divider" style="margin:0 auto 1rem"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-img">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFxxOzYaR-U9Q3xYsJcjY3OetrZAR1N3ZEpP056MCZv87_nUOrIk3mrKIm5ZKZ7nXFYT9qutnuP2o_3iLkQc4_H1wMD05eBGZ_r2jXO20L0K45a3pnp3UuNhHxWaC6tOOyuw9gE=w1920-h1080-k-no" alt="Food & Beverages" onerror="this.style.display='none'">
+      </div>
+      <div class="service-body">
+        <div class="service-icon">☕</div>
+        <h3>Signature Beverages</h3>
+        <p>From world-class cold coffees to refreshing mocktails, our drinks menu is crafted to delight every palate at any hour of the night.</p>
+      </div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-img">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAFq_cux_bIAOc-t9odwCStDS2LuzZ9cb4O-uwoukPibs4U4mBrHw4SD7VWocXNuCIcLlwlte4hU4sC32Z2q7u390jKERzlKwugFBvzxNoUa974IztgXpGijmrlvEgDUO4_CHFxH2ckIW-Ar=w1920-h1080-k-no" alt="Food" onerror="this.style.display='none'">
+      </div>
+      <div class="service-body">
+        <div class="service-icon">🍔</div>
+        <h3>Delicious Food</h3>
+        <p>Enjoy a wide variety of mouth-watering dishes — from quick bites to satisfying full meals. Delicious food served with passion every night.</p>
+      </div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-img">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGwD91qvcW_RNRZqm-hWBvyzhKL771zakHuuDGHO_rlCCmKqmlP8dHWhtpvONB-0X7oGG1MG4D20t1LTOCWd49G-J_e5As1TF7hqJ9SY5sd7MYbD7SUMvfxbOyIcaZp0bhbmQF3eq_9dMM=w1920-h1080-k-no" alt="Live Events" onerror="this.style.display='none'">
+      </div>
+      <div class="service-body">
+        <div class="service-icon">🎸</div>
+        <h3>Live Events & Jams</h3>
+        <p>Experience electrifying live music sessions and jam nights. AJC and more artists perform live at Cafe Alaska — pure vibes, soul and energy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div style="text-align:center" class="fade-in">
+    <p class="section-label">What Guests Say</p>
+    <h2 class="section-title">Loved by Our Visitors</h2>
+    <div class="section-divider" style="margin:0 auto 1rem"></div>
+    <p style="color:var(--text);font-size:.9rem">Rated 4.1 / 5 from 557 reviews on Google</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade-in">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">I had a fantastic experience at Cafe Alaska! 🤩 The food was absolutely delicious 🍔, the service was top-notch, and the atmosphere was so inviting and pleasant. 💫 I really enjoyed my time here and would highly recommend it to anyone looking for a great meal. 👍 Can't wait to visit again soon! ✨</p>
+      <div class="review-author">Adv. Kashyap Bhadresha</div>
+    </div>
+    <div class="review-card fade-in">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Food is good, especially cold coffee, staff is good you can go and seat. Good place for hangout with friends.</p>
+      <div class="review-author">Nishi Baraiya</div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section id="instagram">
+  <div class="insta-header fade-in">
+    <div>
+      <p class="section-label">Social Feed</p>
+      <h2 class="section-title">Follow Our Journey</h2>
+      <div class="section-divider"></div>
+    </div>
+    <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="insta-follow">
+      <span>📷</span> @cafealaskaa
+    </a>
+  </div>
+  <div class="insta-grid fade-in">
+    <a href="https://www.instagram.com/p/DLliRZHoL7B/" target="_blank" rel="noopener" class="insta-post">
+      <img src="https://images.weserv.nl/?url=https%3A%2F%2Fscontent-iad3-1.cdninstagram.com%2Fv%2Ft51.71878-15%2F514646012_754687940562164_2764217121705265929_n.jpg%3Fstp%3Ddst-jpg_e15_tt6%26_nc_ht%3Dscontent-iad3-1.cdninstagram.com%26_nc_cat%3D108%26_nc_oc%3DQ6cZ2gF_3_osX0MKC7uqu9UuYI755EysvVyjyrt2MnIjeBPBn7Ry-MeuF9QEiN1f_H9eivA%26_nc_ohc%3DIAotkBSuM-0Q7kNvwGXF6Q1%26_nc_gid%3DTgtV8gaCcexEH1NMZrI81Q%26edm%3DAPs17CUBAAAA%26ccb%3D7-5%26oh%3D00_Af8nG94Jeexc4B94ZmblxCNkmRurCPhvmN3cZi7HJzMsng%26oe%3D6A2F0C75%26_nc_sid%3D10d13b" alt="Instagram post" onerror="this.style.display='none'">
+      <div class="insta-overlay">
+        <div class="insta-likes">❤️ 37</div>
+        <div class="insta-caption"></div>
+      </div>
+    </a>
+    <a href="https://www.instagram.com/p/DLInp9kz5Qr/" target="_blank" rel="noopener" class="insta-post">
+      <img src="https://images.weserv.nl/?url=https%3A%2F%2Fscontent-hou1-1.cdninstagram.com%2Fv%2Ft51.2885-15%2F503468427_17871659187383729_2283645786474953331_n.jpg%3Fstp%3Ddst-jpg_e35_p1080x1080_sh2.08_tt6%26_nc_ht%3Dscontent-hou1-1.cdninstagram.com%26_nc_cat%3D105%26_nc_oc%3DQ6cZ2gEc4XUCk5BFQurPznbbQ61Ufr0mBFKT_PAxE0Fez-CAwvQY3pi1oH2ofWrsrmQCXgY%26_nc_ohc%3DlDGopnR8k7gQ7kNvwGDNkjU%26_nc_gid%3Dz69pLACzsmE4pwTOJsySYA%26edm%3DAPs17CUBAAAA%26ccb%3D7-5%26oh%3D00_Af_Xu3G2nAbDZbMlWr-GkUj_oZKIr9MU3JqzVjwy_6vcVA%26oe%3D6A2F0A52%26_nc_sid%3D10d13b" alt="Instagram post" onerror="this.style.display='none'">
+      <div class="insta-overlay">
+        <div class="insta-likes">❤️ 82</div>
+        <div class="insta-caption">🎶 JAM SESSION ALERT! 🎸 Get ready for a night of pure vibes, soul, and music magic</div>
+      </div>
+    </a>
+    <a href="https://www.instagram.com/p/DLWaVE0TF2K/" target="_blank" rel="noopener" class="insta-post">
+      <img src="https://images.weserv.nl/?url=https%3A%2F%2Fscontent-atl3-2.cdninstagram.com%2Fv%2Ft51.82787-15%2F510468505_17872346169383729_3352324745683382474_n.jpg%3Fstp%3Ddst-jpg_e15_tt6%26_nc_ht%3Dscontent-atl3-2.cdninstagram.com%26_nc_cat%3D105%26_nc_oc%3DQ6cZ2gE74zB3hd_VRAxtZ4MadhJb8NyZ-8c9HnC-lhqsNcu6x9NAw8LbLJ7Wc_ctBgZ7fjI%26_nc_ohc%3Ddb68ZaZ8ZIwQ7kNvwFFMQ05%26_nc_gid%3D5sNXKEtqh9cZKqP3jouUCA%26edm%3DAPs17CUBAAAA%26ccb%3D7-5%26oh%3D00_Af9J1dD7lo7WG_Ngpd-6NC4Lihru9DZiZ4zt69b5ja8MUw%26oe%3D6A2F0AE9%26_nc_sid%3D10d13b" alt="Instagram post" onerror="this.style.display='none'">
+      <div class="insta-overlay">
+        <div class="insta-likes">❤️ 224</div>
+        <div class="insta-caption">AJC is performing live at Cafe Alaska - Vaishnodevi Circle!</div>
+      </div>
+    </a>
+    <a href="https://www.instagram.com/p/DK1AqBtzLZx/" target="_blank" rel="noopener" class="insta-post">
+      <img src="https://images.weserv.nl/?url=https%3A%2F%2Fscontent-phx1-1.cdninstagram.com%2Fv%2Ft51.2885-15%2F505750700_17870678208383729_8220799745000782446_n.jpg%3Fstp%3Ddst-jpg_e35_p1080x1080_sh2.08_tt6%26_nc_ht%3Dscontent-phx1-1.cdninstagram.com%26_nc_cat%3D105%26_nc_oc%3DQ6cZ2gFROokGSXaeuzQ3FzjIiAx2cmlL0jfs7Q5Qk5jq870BV3YSUUclVcpmot1S3xoNYn0%26_nc_ohc%3DHkoS03SYmxMQ7kNvwG1pYZw%26_nc_gid%3Da7eAhdBP9YI2VRe8fggq9g%26edm%3DAPs17CUBAAAA%26ccb%3D7-5%26oh%3D00_Af-Jpi3qtvVRqW61RAgNZojMRNBiN55BDfTLk9aLiCulBw%26oe%3D6A2F03E6%26_nc_sid%3D10d13b" alt="Instagram post" onerror="this.style.display='none'">
+      <div class="insta-overlay">
+        <div class="insta-likes">❤️ 139</div>
+        <div class="insta-caption">🎶 Live Weekend Jam🎶 AJC is performing live at Café Alaska – and you're invited!</div>
+      </div>
+    </a>
+    <a href="https://www.instagram.com/p/DLRq2cjIHSW/" target="_blank" rel="noopener" class="insta-post">
+      <img src="https://images.weserv.nl/?url=https%3A%2F%2Fscontent-bos5-1.cdninstagram.com%2Fv%2Ft51.2885-15%2F509659272_17988183032819987_8100232368912943123_n.jpg%3Fstp%3Ddst-jpg_e15_tt6%26_nc_ht%3Dscontent-bos5-1.cdninstagram.com%26_nc_cat%3D111%26_nc_oc%3DQ6cZ2gGZtA9WuH14p2rHY1n3SNrPTQO_FdAt9fbAVykaOb3dheyGbrebzuiRyroFBjJ_rrA%26_nc_ohc%3DiHLzM36mKb8Q7kNvwFpJvhB%26_nc_gid%3D1eq98lPmjVXmN4EKmK_47A%26edm%3DAPs17CUBAAAA%26ccb%3D7-5%26oh%3D00_Af8pCtWWqq9DU3WtIBeWOeG18UB5f2Q_BWrQzn5qmP8jXQ%26oe%3D6A2F3434%26_nc_sid%3D10d13b" alt="Instagram post" onerror="this.style.display='none'">
+      <div class="insta-overlay">
+        <div class="insta-likes">❤️ 99</div>
+        <div class="insta-caption"></div>
+      </div>
+    </a>
+    <a href="https://www.instagram.com/p/DOv4R-QiEmb/" target="_blank" rel="noopener" class="insta-post">
+      <img src="https://images.weserv.nl/?url=https%3A%2F%2Fscontent-mia3-3.cdninstagram.com%2Fv%2Ft51.71878-15%2F547828655_1792618791628316_6205930332010818097_n.jpg%3Fstp%3Ddst-jpg_e15_tt6%26_nc_ht%3Dscontent-mia3-3.cdninstagram.com%26_nc_cat%3D108%26_nc_oc%3DQ6cZ2gGmBjUp2xoGlKW_pzIqzwTkqEovxHi6iF_YC1qSZxbvz0pQAVonwISQsdNSamvIoaQ%26_nc_ohc%3DLPhQ2kHURmkQ7kNvwFFY1uo%26_nc_gid%3D4TjMtOICzGIC1yCu-_eDYA%26edm%3DAPs17CUBAAAA%26ccb%3D7-5%26oh%3D00_Af-gjuP6XJm9eW7OQPd0-fL_BTGko0berRNoKz90WyCYiQ%26oe%3D6A2F1B81%26_nc_sid%3D10d13b" alt="Instagram post" onerror="this.style.display='none'">
+      <div class="insta-overlay">
+        <div class="insta-likes">❤️ 803</div>
+        <div class="insta-caption">Open till late night during Navratri💃🏻 → One stop for all your cravings</div>
+      </div>
+    </a>
+    <a href="https://www.instagram.com/p/DLPzSs4p-q4/" target="_blank" rel="noopener" class="insta-post">
+      <img src="https://images.weserv.nl/?url=https%3A%2F%2Fscontent-mia5-1.cdninstagram.com%2Fv%2Ft51.71878-15%2F502333323_741824545048264_10692110772264641_n.jpg%3Fstp%3Ddst-jpg_e15_tt6%26_nc_ht%3Dscontent-mia5-1.cdninstagram.com%26_nc_cat%3D104%26_nc_oc%3DQ6cZ2gFP6FYngRVxKYfF_LLF3KN8ZFxnw72qY51AKIO1FOrff1QbEszLDNoGtUykiwGqwSE%26_nc_ohc%3DnGw9M5MF7OkQ7kNvwHJ89__%26_nc_gid%3DjCScumlRgJl6XzmoCw9URw%26edm%3DAPs17CUBAAAA%26ccb%3D7-5%26oh%3D00_Af8pd2_KTi3DtRI8Yc5fU2BTNnB9mBVVSkrXaMXFOMz_SA%26oe%3D6A2F093D%26_nc_sid%3D10d13b" alt="Instagram post" onerror="this.style.display='none'">
+      <div class="insta-overlay">
+        <div class="insta-likes">❤️ 127</div>
+        <div class="insta-caption"></div>
+      </div>
+    </a>
+    <a href="https://www.instagram.com/p/DLWPLDypAdh/" target="_blank" rel="noopener" class="insta-post">
+      <img src="https://images.weserv.nl/?url=https%3A%2F%2Fscontent-atl3-3.cdninstagram.com%2Fv%2Ft51.82787-15%2F510464613_17988381905819987_4556293662068901630_n.jpg%3Fstp%3Ddst-jpg_e15_tt6%26_nc_ht%3Dscontent-atl3-3.cdninstagram.com%26_nc_cat%3D111%26_nc_oc%3DQ6cZ2gFUQAWBLkh3_f3Ap_PBTi6g2reKguMQt9YGVieAYnH3Ya5RakZLIm2zBqTpMXfGx6s%26_nc_ohc%3DwfhRBusB7OQQ7kNvwG_SeJg%26_nc_gid%3DLEfvC72GnYjpOLEXtK5lpA%26edm%3DAPs17CUBAAAA%26ccb%3D7-5%26oh%3D00_Af-J6K529MxiLkkQ2Cm1HMCheZp2gZGKUo9-KqIo-TfI7Q%26oe%3D6A2F02EC%26_nc_sid%3D10d13b" alt="Instagram post" onerror="this.style.display='none'">
+      <div class="insta-overlay">
+        <div class="insta-likes">❤️ 122</div>
+        <div class="insta-caption"></div>
+      </div>
+    </a>
+    <a href="https://www.instagram.com/p/DO5TAv5AhYg/" target="_blank" rel="noopener" class="insta-post">
+      <img src="https://images.weserv.nl/?url=https%3A%2F%2Fscontent-mia3-3.cdninstagram.com%2Fv%2Ft51.71878-15%2F552406683_1280215096762005_790720428828712472_n.jpg%3Fstp%3Ddst-jpg_e15_tt6%26_nc_ht%3Dscontent-mia3-3.cdninstagram.com%26_nc_cat%3D109%26_nc_oc%3DQ6cZ2gGNd8c_7uKi88-Ez6vG_h3qVsxMaMpgSj1EFQqM0KMgVhoLB1r57q0M2LVQTdUUsJc%26_nc_ohc%3DaswOgzn2R3cQ7kNvwGCRIGI%26_nc_gid%3D2zlhyRTp-oVf1tLziczNAA%26edm%3DAPs17CUBAAAA%26ccb%3D7-5%26oh%3D00_Af9bcZKVD3ohuPtAN7rOFLYxyqVZtLKa6gaBgdwAaN4zqw%26oe%3D6A2F1FFA%26_nc_sid%3D10d13b" alt="Instagram post" onerror="this.style.display='none'">
+      <div class="insta-overlay">
+        <div class="insta-likes">❤️ 661</div>
+        <div class="insta-caption">Spin the Wheel & Get upto 100% OFF on total Bill! 🤩✅</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="fade-in">
+      <p class="section-label">Opening Hours</p>
+      <h2 class="section-title">We're Open<br>Every Night</h2>
+      <div class="section-divider"></div>
+      <ul class="hours-list">
+        <li><span class="day">Monday</span><span class="time">7 PM – 4 AM</span></li>
+        <li><span class="day">Tuesday</span><span class="time">7 PM – 4 AM</span></li>
+        <li><span class="day">Wednesday</span><span class="time">7 PM – 4 AM</span></li>
+        <li><span class="day">Thursday</span><span class="time">7 PM – 4 AM</span></li>
+        <li><span class="day">Friday</span><span class="time">7 PM – 4 AM</span></li>
+        <li><span class="day">Saturday</span><span class="time">7 PM – 4 AM</span></li>
+        <li><span class="day">Sunday</span><span class="time">7 PM – 4 AM</span></li>
+      </ul>
+    </div>
+    <div class="fade-in">
+      <p class="section-label">Find Us</p>
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="section-divider"></div>
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="ci-icon">📍</span>
+          <p>Besides Harmony Icon, Hebatpur Rd, near Baghban Party Plot, Ahmedabad, Gujarat 380059, India</p>
+        </div>
+        <div class="contact-item">
+          <span class="ci-icon">📞</span>
+          <p><a href="tel:+919662061454" style="color:var(--gold)">+91 96620 61454</a></p>
+        </div>
+        <div class="contact-item">
+          <span class="ci-icon">🕐</span>
+          <p>Open daily 7 PM to 4 AM</p>
+        </div>
+        <div class="contact-item">
+          <span class="ci-icon">⭐</span>
+          <p>Rated 4.1/5 from 557 Google Reviews</p>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU3Kgk&q=23.0527215,72.5003588&zoom=16"
+          allowfullscreen
+          loading="lazy"
+          title="Cafe Alaska Location"
+          onerror="this.style.display='none'">
+        </iframe>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Cafe%20Alaska&query_place_id=ChIJMdTAms2bXjkR11fKL4AVBX0" target="_blank" rel="noopener" style="display:inline-block;margin-top:1rem" class="btn-primary">View on Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Cafe <span>Alaska</span></div>
+  <p>Premier Cafe · Ahmedabad, Gujarat · Open Every Night</p>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Experience</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#instagram">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p style="font-size:.8rem;color:rgba(224,216,204,0.35)">© 2024 Cafe Alaska. All Rights Reserved.</p>
+</footer>
+
+<!-- CALL FLOAT -->
+<a href="tel:+919662061454" class="call-float">
+  <span class="phone-icon">📞</span>Call Now
+</a>
+
+<script>
+// HAMBURGER
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+function closeMenu() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
+
+// GSAP HERO
+gsap.registerPlugin(ScrollTrigger);
+const tl = gsap.timeline({defaults:{ease:'power3.out'}});
+tl.to('.hero-tag', {opacity:1, y:0, duration:.8, delay:.3})
+  .to('.hero-title', {opacity:1, y:0, duration:1}, '-=.4')
+  .to('.hero-sub', {opacity:1, y:0, duration:.8}, '-=.6')
+  .to('.hero-btns', {opacity:1, y:0, duration:.8}, '-=.5')
+  .to('#hero-rating', {opacity:1, y:0, duration:.6}, '-=.4');
+
+// INTERSECTION OBSERVER
+const faders = document.querySelectorAll('.fade-in');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+faders.forEach(el => observer.observe(el));
+
+// NAV scroll style
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if(window.scrollY > 50) nav.style.background = 'rgba(13,13,13,0.98)';
+  else nav.style.background = 'rgba(13,13,13,0.92)';
+});
+</script>
+</body>
+</html>
